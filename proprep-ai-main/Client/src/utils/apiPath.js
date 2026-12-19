@@ -50,5 +50,16 @@ export const API_PATHS = {
     SARVAM: {
         TTS: "/api/v1/sarvam/tts",
         STT: "/api/v1/sarvam/stt",
+    },
+
+    RESUME: {
+        ME: "/api/v1/resumes/me",
+        UPLOAD: "/api/v1/resumes/upload",
+        FILE: "/api/v1/resumes/file",
+        PREVIEW_TEXT: "/api/v1/resumes/preview-text",
+        RECOMMEND_SKILLS: "/api/v1/resumes/recommend-skills",
+        JOB_PREFERENCE: "/api/v1/resumes/job-preference",
+        ANALYZE_SKILL_GAP: "/api/v1/resumes/analyze-skill-gap",
+        GENERATE_PREP: "/api/v1/resumes/generate-prep",
     }
 };

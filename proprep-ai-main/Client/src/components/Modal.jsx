@@ -22,7 +22,7 @@ const Modal = ({ children, isOpen, onClose, title, hideHeader, size = 'md' }) =>
 
     if (!isOpen) return null;
 
-    const widths = { md: 'max-w-md', lg: 'max-w-xl' };
+    const widths = { md: 'max-w-md', lg: 'max-w-xl', xl: 'max-w-4xl' };
 
     return (
         <div

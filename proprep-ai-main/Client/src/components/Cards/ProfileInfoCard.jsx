@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronDown, LayoutDashboard, LogOut } from 'lucide-react';
+import { ChevronDown, FileText, LayoutDashboard, LogOut } from 'lucide-react';
 import { UserContext } from '../../context/user-context';
 import axiosInstance from '../../utils/axiosInstance';
 import { API_PATHS } from '../../utils/apiPath';
@@ -74,6 +74,14 @@ const ProfileInfoCard = () => {
                             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
                         >
                             <LayoutDashboard className="h-4 w-4 text-slate-400" aria-hidden="true" /> Dashboard
+                        </Link>
+                        <Link
+                            to="/resume-prep"
+                            role="menuitem"
+                            onClick={() => setOpen(false)}
+                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                        >
+                            <FileText className="h-4 w-4 text-slate-400" aria-hidden="true" /> Resume Prep
                         </Link>
                         <button
                             type="button"

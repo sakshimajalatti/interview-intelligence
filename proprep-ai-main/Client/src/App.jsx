@@ -18,6 +18,7 @@ const Dashboard = lazy(() => import("./Pages/Home/Dashboard"));
 const InterviewPrep = lazy(() => import("./Pages/InterviewPrep/InterviewPrep"));
 const MockTest = lazy(() => import("./Pages/MockTest/MockTest"));
 const MockInterview = lazy(() => import("./Pages/MockInterview/MockInterview"));
+const ResumePrep = lazy(() => import("./Pages/ResumePrep/ResumePrep"));
 const NotFound = lazy(() => import("./Pages/NotFound"));
 
 const App = () => {
@@ -36,6 +37,7 @@ const App = () => {
               <Route path="/interview-prep/:sessionId" element={<ProtectedRoute><InterviewPrep /></ProtectedRoute>} />
               <Route path="/mock-test/:testId" element={<ProtectedRoute><MockTest /></ProtectedRoute>} />
               <Route path="/ai-mock-interview/:interviewId" element={<ProtectedRoute><MockInterview /></ProtectedRoute>} />
+              <Route path="/resume-prep" element={<ProtectedRoute><ResumePrep /></ProtectedRoute>} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>
