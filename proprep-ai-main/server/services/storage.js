@@ -29,6 +29,7 @@ const {
     S3Client,
     PutObjectCommand,
     GetObjectCommand,
+    DeleteObjectCommand,
     HeadBucketCommand,
     CreateBucketCommand,
 } = require("@aws-sdk/client-s3");
@@ -55,6 +56,13 @@ const localDriver = {
             return null;
         }
         return { stream: fs.createReadStream(filePath), contentType: undefined };
+    },
+    async remove(key) {
+        try {
+            await fs.promises.unlink(path.join(UPLOAD_DIR, key));
+        } catch (err) {
+            if (err?.code !== "ENOENT") throw err;
+        }
     },
 };
 
@@ -98,6 +106,13 @@ const createS3Driver = () => {
                 throw err;
             }
         },
+        async remove(key) {
+            try {
+                await client.send(new DeleteObjectCommand({ Bucket, Key: key }));
+            } catch (err) {
+                if (err?.name !== "NoSuchKey" && err?.$metadata?.httpStatusCode !== 404) throw err;
+            }
+        },
     };
 };
 
@@ -127,5 +142,6 @@ module.exports = {
     initStorage,
     save: (...args) => driver.save(...args),
     stream: (...args) => driver.stream(...args),
+    remove: (...args) => driver.remove(...args),
     driverName: driver.name,
 };

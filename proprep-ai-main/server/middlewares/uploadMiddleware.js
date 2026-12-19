@@ -60,4 +60,56 @@ const audioUpload = multer({
     },
 });
 
-module.exports = { imageUpload, audioUpload, detectImageType, IMAGE_TYPES };
+const RESUME_TYPES = {
+    "application/pdf": ".pdf",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
+};
+
+const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+/**
+ * Detect resume file type from magic bytes rather than trusting client headers.
+ * - PDF files start with "%PDF-" (25 50 44 46 2D).
+ * - DOCX files are ZIP archives (PK\x03\x04) containing OOXML entries.
+ */
+const detectResumeType = (buf) => {
+    if (!buf || buf.length < 5) return null;
+
+    if (buf.subarray(0, 5).toString("ascii") === "%PDF-") {
+        return "application/pdf";
+    }
+
+    if (buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04) {
+        const hasContentTypes = buf.includes(Buffer.from("[Content_Types].xml"));
+        const hasWordEntry = buf.includes(Buffer.from("word/"));
+        if (hasContentTypes && hasWordEntry) {
+            return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        }
+    }
+
+    return null;
+};
+
+const resumeUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: MAX_RESUME_SIZE_BYTES, files: 1 },
+    fileFilter: (req, file, cb) => {
+        const name = (file.originalname || "").toLowerCase();
+        const extAllowed = name.endsWith(".pdf") || name.endsWith(".docx");
+        if (RESUME_TYPES[file.mimetype] || (file.mimetype === "application/octet-stream" && extAllowed)) {
+            return cb(null, true);
+        }
+        cb(AppError.badRequest("Only PDF (.pdf) and Word (.docx) resume files are allowed"));
+    },
+});
+
+module.exports = {
+    imageUpload,
+    audioUpload,
+    resumeUpload,
+    detectImageType,
+    detectResumeType,
+    IMAGE_TYPES,
+    RESUME_TYPES,
+    MAX_RESUME_SIZE_BYTES,
+};

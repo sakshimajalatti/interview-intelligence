@@ -17,5 +17,6 @@ router.use("/ai", require("./aiRoutes"));
 router.use("/mock-tests", require("./mockTestRoutes"));
 router.use("/mock-interviews", require("./mockInterviewRoutes"));
 router.use("/sarvam", require("./sarvamRoutes"));
+router.use("/resumes", require("./resumeRoutes"));
 
 module.exports = router;
