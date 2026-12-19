@@ -191,6 +191,3 @@ kubectl -n ingress-nginx port-forward svc/ingress-nginx-controller 8081:80
 
 ---
 
-## License
-
-[MIT](LICENSE) © 2026 Samarth Jadhav
