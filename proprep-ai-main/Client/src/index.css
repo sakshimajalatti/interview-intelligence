@@ -105,3 +105,33 @@
         scroll-behavior: auto !important;
     }
 }
+
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.75;
+    will-change: transform;
+}
+
+.gradient-orb-one {
+    width: 450px;
+    height: 450px;
+    background: #9185AD;
+    animation: floatOne 16s ease-in-out infinite alternate;
+}
+
+.gradient-orb-two {
+    width: 400px;
+    height: 400px;
+    background: #96939F;
+    animation: floatTwo 20s ease-in-out infinite alternate;
+}
+
+.gradient-orb-three {
+    width: 380px;
+    height: 380px;
+    background: #796B96;
+    animation: floatThree 18s ease-in-out infinite alternate;
+}
